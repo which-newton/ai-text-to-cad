@@ -1,4 +1,4 @@
-# Working in CAD-to-Print Workbench
+# Working in AI Text-to-CAD Workbench
 
 Read the [workflow](docs/WORKFLOW.md) and the project's brief and verification
 record before changing geometry, interfaces or acceptance checks.
