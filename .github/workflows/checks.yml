@@ -1,0 +1,53 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.12'
+          enable-cache: false
+      - name: Install locked Python dependencies
+        run: uv sync --locked --group dev
+      - name: Run software and example checks
+        run: uv run --locked python -m pytest -q scripts projects
+      - name: Run the stand-alone mesh audit cases
+        run: uv run --locked python scripts/test_audit.py
+      - name: Build, check, and review the worked example
+        run: |
+          uv run --locked python projects/keyed-panel-insert/parts/dummy_panel.py
+          uv run --locked python projects/keyed-panel-insert/parts/keyed_insert.py --revision bad
+          status=0
+          uv run --locked python projects/keyed-panel-insert/check_fit.py \
+            projects/keyed-panel-insert/exports/keyed_insert_v1/keyed_insert.step || status=$?
+          test "$status" = 1
+
+          uv run --locked python projects/keyed-panel-insert/parts/keyed_insert.py --revision corrected
+          output=projects/keyed-panel-insert/exports/keyed_insert_v2
+          uv run --locked python projects/keyed-panel-insert/check_fit.py "$output/keyed_insert.step"
+          uv run --locked python scripts/inspect_mesh.py "$output/keyed_insert.stl"
+          uv run --locked python scripts/support_check.py "$output/keyed_insert.stl"
+          uv run --locked python scripts/preview.py "$output/keyed_insert.stl" --section z=4
+          test -s "$output/keyed_insert.png"
+      - name: Build and measure the curved-surface example
+        run: |
+          uv run --locked python projects/lofted-palm-rest/parts/palm_rest.py
+          output=projects/lofted-palm-rest/exports/palm_rest_v1
+          uv run --locked python scripts/check_curves.py "$output/palm_rest.step" --axis x --at 0 --json
+          uv run --locked python scripts/inspect_mesh.py "$output/palm_rest.stl"
+          uv run --locked python scripts/preview.py "$output/palm_rest.stl" --section x=0 --section y=0
+          test -s "$output/palm_rest.png"

@@ -1,0 +1,12 @@
+"""Shared nominal assembly datums for the keyed insert and dummy panel, in mm."""
+
+FLANGE_LENGTH = 34.0
+FLANGE_WIDTH = 26.0
+FLANGE_THICKNESS = 2.4
+PANEL_THICKNESS = 3.0
+PANEL_BACK_Z = FLANGE_THICKNESS + PANEL_THICKNESS
+
+OPENING_SIZE = 20.0
+SIDE_CLEARANCE = 0.30
+KEY_WIDTH = 4.0
+KEY_TIP_X = 12.3

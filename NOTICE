@@ -1,0 +1,10 @@
+CAD-to-Print Workbench
+
+The sampled wall-thickness approach in scripts/inspect_mesh.py credits
+earthtojake/text-to-cad (Thompson Labs LLC, MIT), in particular the use of
+inward ray casting. This implementation uses surface samples, far-face
+normal filtering, and whole-mesh ray casting.
+
+Upstream revision: 4d42cb0
+https://github.com/earthtojake/text-to-cad
+Upstream licence: LICENSES/text-to-cad-MIT.txt
