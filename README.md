@@ -8,11 +8,32 @@ the result before you print. Use it for a fitted part, an enclosure or an
 organic shape. Your agent handles the CAD work. You tell it what the part
 needs to do and review what it makes.
 
-## Try it with your AI coding agent
+## Paste this into your AI coding agent
 
-Clone this repository, open the folder in a coding agent that can read files
-and run commands, and paste this prompt. The tools use a locked Python
-environment. [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+Use an agent that can read files and run commands on your computer. Copy
+the whole prompt. The agent will set up the toolkit and check that it works.
+
+```text
+Set up AI Text-to-CAD Workbench for me, then help me design a part.
+I have no CAD experience. Please do the setup in this workspace.
+
+1. Clone https://github.com/which-newton/ai-text-to-cad.git and enter the
+   checkout. Reuse an existing checkout if present and preserve my changes.
+2. Read AGENTS.md and the README. Check that Git and uv are installed.
+   If a tool is missing, use its official installation instructions for my
+   operating system. Ask me only if a step needs my approval or access.
+3. Run uv sync --locked --group dev to set up the Python environment.
+4. Build the dummy panel and corrected keyed insert from the README.
+   Run the STEP fit check on the corrected insert and tell me whether it passed.
+5. Ask what part I'd like to make. Help me identify any measurements I need
+   before designing it. Make the editable CAD, STEP and STL exports and a
+   review sheet for me. Obtain my approval before starting any print.
+```
+
+<details>
+<summary>Set up manually</summary>
+
+Install [Git](https://git-scm.com/install/) and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```sh
 git clone https://github.com/which-newton/ai-text-to-cad.git
@@ -20,16 +41,19 @@ cd ai-text-to-cad
 uv sync --locked --group dev
 ```
 
-> Read AGENTS.md and help me design a tray for a drawer opening that measures
-> 180 × 120 mm. Ask me for any missing measurements and show me how to take
-> them. Build an editable CAD model, check the fit, and show me the review
-> sheet and the STEP and STL files before printing.
+Open the checkout in your coding agent and use the
+[design brief](templates/design-brief.md) to describe the part you want.
 
-Start with the part's job, the dimensions you know and how it needs to fit.
-The [agent guide](AGENTS.md) and [design brief](templates/design-brief.md)
-give your agent a repeatable process.
+</details>
 
-## From CAD to printed parts
+## Projects designed with this workflow
+
+| Flight-sim throttle | Rudder pedals | HOTAS mini console |
+| --- | --- | --- |
+| [![CAD render of a desk-clamped flight-sim throttle with a curved grip and integrated switch panel](docs/gallery/hotas-throttle.webp)](docs/gallery/hotas-throttle.webp) | [![CAD render of the two rudder pedals and their central linkage from the pilot's seat](docs/gallery/hotas-rudder-pedals.webp)](docs/gallery/hotas-rudder-pedals.webp) | [![CAD render of the printed mini console with guarded switches, buttons and a rotary knob](docs/gallery/hotas-mini-console.webp)](docs/gallery/hotas-mini-console.webp) |
+| A gated lever, contoured grip and integrated switch panel. V11 CAD study. | The full pedal mechanism shown in CAD. Several components were printed. | The v4 console was printed and mechanically assembled. |
+
+### More printed projects
 
 | Electronics tray and cradle | Snap-in panel insert |
 | --- | --- |
