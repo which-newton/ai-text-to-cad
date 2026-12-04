@@ -50,14 +50,14 @@ Open the checkout in your coding agent and use the
 
 | Flight-sim throttle | Rudder pedals | HOTAS mini console |
 | --- | --- | --- |
-| [![CAD render of a desk-clamped flight-sim throttle with a curved grip and integrated switch panel](docs/gallery/hotas-throttle.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-throttle.jpg) | [![CAD render of the two rudder pedals and their central linkage from the pilot's seat](docs/gallery/hotas-rudder-pedals.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-rudder-pedals.jpg) | [![CAD render of the printed mini console with guarded switches, buttons and a rotary knob](docs/gallery/hotas-mini-console.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-mini-console.jpg) |
+| [![CAD render of a desk-clamped flight-sim throttle with a curved grip and integrated switch panel](docs/gallery/hotas-throttle-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-throttle-cycles.jpg) | [![CAD render of the two rudder pedals and their central linkage from the pilot's seat](docs/gallery/hotas-rudder-pedals-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-rudder-pedals-cycles.jpg) | [![CAD render of the printed mini console with guarded switches, buttons and a rotary knob](docs/gallery/hotas-mini-console-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-mini-console-cycles.jpg) |
 | A gated lever, contoured grip and integrated switch panel. V11 CAD study. | The full pedal mechanism shown in CAD. Several components were printed. | The v4 console was printed and mechanically assembled. |
 
 ### More printed projects
 
 | Electronics tray and cradle | Snap-in panel insert |
 | --- | --- |
-| [![CAD render of an electronics tray with standoffs and cable guides next to a small cradle](docs/gallery/electronics-tray-and-cradle.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/electronics-tray-and-cradle.jpg) | [![CAD render of a keyed panel insert with two double-D openings and four snap tabs](docs/gallery/keyed-panel-insert.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/keyed-panel-insert.jpg) |
+| [![CAD render of an electronics tray with standoffs and cable guides next to a small cradle](docs/gallery/electronics-tray-and-cradle-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/electronics-tray-and-cradle-cycles.jpg) | [![CAD render of a keyed panel insert with two double-D openings and four snap tabs](docs/gallery/keyed-panel-insert-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/keyed-panel-insert-cycles.jpg) |
 | A custom electronics mount with integrated cable guides and a separate power-module cradle. The v3 print completed. Fit remains unchecked. | An insert that snaps into an existing panel and holds two keyed modules. The corrected revision was printed and installed. |
 
 ## See a fit mistake caught in CAD
