@@ -23,11 +23,12 @@ I have no CAD experience. Please do the setup in this workspace.
    If a tool is missing, use its official installation instructions for my
    operating system. Ask me only if a step needs my approval or access.
 3. Run uv sync --locked --group dev to set up the Python environment.
-4. Build the dummy panel and corrected keyed insert from the README.
-   Run the STEP fit check on the corrected insert and tell me whether it passed.
-5. Ask what part I'd like to make. Help me identify any measurements I need
-   before designing it. Make the editable CAD, STEP and STL exports and a
-   review sheet for me. Obtain my approval before starting any print.
+4. Build the dummy panel and corrected insert from the README. Run the STEP
+   fit check and make a review sheet for the insert. Tell me what passed.
+5. Ask what part I'd like to make. Help me get the measurements I need.
+   Follow the default workflow in AGENTS.md and use every check relevant to
+   this part. Show me the editable CAD, checked STEP and STL, review sheet,
+   and remaining unknowns. Get my approval before starting any print.
 ```
 
 <details>
@@ -48,16 +49,24 @@ Open the checkout in your coding agent and use the
 
 ## Projects designed with this workflow
 
-| Flight-sim throttle | Rudder pedals | HOTAS mini console |
-| --- | --- | --- |
-| [![CAD render of a desk-clamped flight-sim throttle with a curved grip and integrated switch panel](docs/gallery/hotas-throttle-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-throttle-cycles.jpg) | [![CAD render of the two rudder pedals and their central linkage from the pilot's seat](docs/gallery/hotas-rudder-pedals-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-rudder-pedals-cycles.jpg) | [![CAD render of the printed mini console with guarded switches, buttons and a rotary knob](docs/gallery/hotas-mini-console-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-mini-console-cycles.jpg) |
-| A gated lever, contoured grip and integrated switch panel. V11 CAD study. | The full pedal mechanism shown in CAD. Several components were printed. | The v4 console was printed and mechanically assembled. |
+These Blender Cycles renders show the project CAD. Tap an image to open the
+full-size JPEG.
+
+[![Flight-sim throttle with both desk clamps, a gated lever and integrated switch panel](docs/gallery/hotas-throttle-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/hotas-throttle-cycles.jpg)
+
+**Flight-sim throttle.** A gated lever, contoured grip and integrated switch
+panel. V11 CAD study.
+
+| Rudder pedals | HOTAS mini console |
+| --- | --- |
+| [![CAD render of the rudder pedals and their central linkage](docs/gallery/hotas-rudder-pedals-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/hotas-rudder-pedals-cycles.jpg) | [![CAD render of the printed mini console with guarded switches and a rotary knob](docs/gallery/hotas-mini-console-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/hotas-mini-console-cycles.jpg) |
+| The full pedal mechanism shown in CAD. Several components were printed. | The v4 console was printed and mechanically assembled. |
 
 ### More printed projects
 
 | Electronics tray and cradle | Snap-in panel insert |
 | --- | --- |
-| [![CAD render of an electronics tray with standoffs and cable guides next to a small cradle](docs/gallery/electronics-tray-and-cradle-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/electronics-tray-and-cradle-cycles.jpg) | [![CAD render of a keyed panel insert with two double-D openings and four snap tabs](docs/gallery/keyed-panel-insert-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/keyed-panel-insert-cycles.jpg) |
+| [![CAD render of an electronics tray with standoffs and cable guides next to a small cradle](docs/gallery/electronics-tray-and-cradle-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/electronics-tray-and-cradle-cycles.jpg) | [![CAD render of a keyed panel insert with two double-D openings and four snap tabs](docs/gallery/keyed-panel-insert-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/keyed-panel-insert-cycles.jpg) |
 | A custom electronics mount with integrated cable guides and a separate power-module cradle. The v3 print completed. Fit remains unchecked. | An insert that snaps into an existing panel and holds two keyed modules. The corrected revision was printed and installed. |
 
 ## See a fit mistake caught in CAD
@@ -80,6 +89,7 @@ Run these commands next to check the corrected revision.
 ```sh
 uv run --locked python projects/keyed-panel-insert/parts/keyed_insert.py --revision corrected
 uv run --locked python projects/keyed-panel-insert/check_fit.py projects/keyed-panel-insert/exports/keyed_insert_v2/keyed_insert.step
+uv run --locked python scripts/preview.py projects/keyed-panel-insert/exports/keyed_insert_v2/keyed_insert.stl --section z=4
 ```
 
 The corrected key clears the modelled opening at the seat. The checker
@@ -100,30 +110,29 @@ to measure bend radii and find tangent breaks in the resulting shape.
 [Lofted palm rest](projects/lofted-palm-rest/) ·
 [Organic design guide](docs/ORGANIC-DESIGN.md)
 
-## What your agent checks before printing
+## What your agent does for every design
 
-1. It records measurable requirements and the source of each critical
-   dimension.
-2. It builds from editable Python CAD, measures the geometry, and reads the
-   versioned STL and STEP back. [Part starter](templates/part_template.py)
-3. Inspect the mesh, use sections to see critical interfaces and review
-   unsupported regions. With a supported slice, check the paths the printer
-   would receive. [Tools](docs/TOOLS.md)
-4. Show the review sheet and slice findings and **get explicit human approval
-   before starting any print**. Record physical fit and function on the part
-   that was actually printed. [Workflow](docs/WORKFLOW.md) ·
-   [Verification record](templates/verification-record.md)
+The agent starts with what you want to make and helps you identify the
+dimensions it needs. It measures the CAD against that brief, reads back the
+STEP and STL, and inspects the mesh and supports before handing it over.
+It uses the checks that match the design. That includes measured clearance
+and stop tests for mating parts, curve checks for lofts, and analysis of the
+actual toolpaths when a compatible slice is available.
 
-The mesh review screens against a 256 mm build envelope. Toolpath checks
-target supported Bambu-annotated G-code, and the fill check uses P2S bed
-geometry. Verify settings and preview the intended slice in your own slicer.
-Physical fit, strength and service performance need their own evidence.
+You get the editable model, the review images and a record of what was checked
+or still needs a physical trial. Approve the specific design and slice before
+the agent starts a print.
+
+[Default agent workflow](AGENTS.md) · [Tool reference](docs/TOOLS.md) ·
+[Field notes from real design and print iterations](docs/field-notes/) ·
+[Offline photo measurement](tools/photo-measure/) · [Blender studio renders](tools/studio-render/)
 
 ## Repository checks
 
 ```sh
 uv run --locked python -m pytest -q scripts projects
 uv run --locked python scripts/test_audit.py
+uv run --locked --script tools/photo-measure/test_fbmeasure.py
 ```
 
 [Licence and attribution](LICENSES/README.md)

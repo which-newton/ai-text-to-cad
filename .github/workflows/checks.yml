@@ -27,6 +27,8 @@ jobs:
         run: uv run --locked python -m pytest -q scripts projects
       - name: Run the stand-alone mesh audit cases
         run: uv run --locked python scripts/test_audit.py
+      - name: Check offline photo measurement
+        run: uv run --locked --script tools/photo-measure/test_fbmeasure.py
       - name: Build, check, and review the worked example
         run: |
           uv run --locked python projects/keyed-panel-insert/parts/dummy_panel.py

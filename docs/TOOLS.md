@@ -3,6 +3,29 @@
 Run these examples from the repository root, replacing the sample file names
 with your own. See each command's `--help` for options.
 
+## Measure a real object
+
+Use calipers or an interface drawing for critical part dimensions.
+For calibrated photos with printed markers, the
+[offline photo-measurement tool](../tools/photo-measure/) has its own locked
+environment and generates a full-size print target with `target-sheet`. Check
+scale, alignment and the measurement plane before taking a reading from an
+image.
+
+## STEP fit and clearance
+
+```sh
+uv run --locked python scripts/check_fit.py insert.step housing.step --max-overlap 0.001 --min-clearance 0.2 --json
+```
+
+Use files in a shared assembly frame. Use `--translate X Y Z` to shift the
+moving solid at the nominal pose, and `--probe DX DY DZ` to test one additional
+position from there. A stop test should measure the overlap where the stop
+blocks further motion. The probe tests one position. To assert minimum
+clearance for a specific interface, use the two relevant solid groups.
+A joint that intentionally touches has zero separation.
+[Fit evidence and tolerance stacks](field-notes/)
+
 ## Mesh inspection
 
 ```sh
@@ -47,6 +70,13 @@ spans and cantilever reach. Read the report alongside the map, which is
 written when there are findings. Use its thresholds as screening limits
 for the selected layer height and confirm decisions using your actual
 process and slicer preview.
+
+## Studio renders
+
+Use the [Blender studio tool](../tools/studio-render/) with a checked STL or
+a material manifest for an assembly. It makes a lit JPEG from the actual
+CAD export and can use an available Cycles GPU. Keep the underlying fit,
+section and support findings with the design record.
 
 ## Toolpath checks
 
