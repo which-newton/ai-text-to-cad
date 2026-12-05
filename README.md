@@ -12,16 +12,20 @@ needs to do and review what it makes.
 
 Use an agent that can read files and run commands on your computer. Copy
 the whole prompt. The agent will set up the toolkit and check that it works.
+If you downloaded the full toolkit ZIP, extract it and open that folder in
+your agent. [Latest release](https://github.com/which-newton/ai-text-to-cad/releases/latest)
 
 ```text
 Set up AI Text-to-CAD Workbench for me, then help me design a part.
 I have no CAD experience. Please do the setup in this workspace.
 
-1. Clone https://github.com/which-newton/ai-text-to-cad.git and enter the
-   checkout. Reuse an existing checkout if present and preserve my changes.
-2. Read AGENTS.md and the README. Check that Git and uv are installed.
-   If a tool is missing, use its official installation instructions for my
-   operating system. Ask me only if a step needs my approval or access.
+1. Use the current folder if it contains AGENTS.md, pyproject.toml and uv.lock.
+   A checkout or an unpacked release ZIP both work. Otherwise, reuse an existing
+   local copy or clone https://github.com/which-newton/ai-text-to-cad.git.
+   Preserve my changes.
+2. Read AGENTS.md and the README. Check that uv is installed. Check for Git if
+   you need to clone. Use official installation instructions for my operating
+   system. Ask me only if a step needs my approval or access.
 3. Run uv sync --locked --group dev to set up the Python environment.
 4. Build the dummy panel and corrected insert from the README. Run the STEP
    fit check and make a review sheet for the insert. Tell me what passed.
@@ -34,7 +38,10 @@ I have no CAD experience. Please do the setup in this workspace.
 <details>
 <summary>Set up manually</summary>
 
-Install [Git](https://git-scm.com/install/) and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/).
+If you downloaded the toolkit ZIP, open its extracted folder and run
+`uv sync --locked --group dev`. To clone instead, install
+[Git](https://git-scm.com/install/) and run the following commands.
 
 ```sh
 git clone https://github.com/which-newton/ai-text-to-cad.git
@@ -52,22 +59,22 @@ Open the checkout in your coding agent and use the
 These Blender Cycles renders show the project CAD. Tap an image to open the
 full-size JPEG.
 
-[![Flight-sim throttle with both desk clamps, a gated lever and integrated switch panel](docs/gallery/hotas-throttle-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/hotas-throttle-cycles.jpg)
+[![Flight-sim throttle with both desk clamps, a gated lever and integrated switch panel](docs/gallery/hotas-throttle-dark-grey-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-throttle-dark-grey-cycles.jpg)
 
 **Flight-sim throttle.** A gated lever, contoured grip and integrated switch
-panel. V11 CAD study.
+panel. V11 CAD study in black with dark-grey cheeks and arc trim.
 
 | Rudder pedals | HOTAS mini console |
 | --- | --- |
-| [![CAD render of the rudder pedals and their central linkage](docs/gallery/hotas-rudder-pedals-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/hotas-rudder-pedals-cycles.jpg) | [![CAD render of the printed mini console with guarded switches and a rotary knob](docs/gallery/hotas-mini-console-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/hotas-mini-console-cycles.jpg) |
-| The full pedal mechanism shown in CAD. Several components were printed. | The v4 console was printed and mechanically assembled. |
+| [![CAD render of the rudder pedals and their central linkage](docs/gallery/hotas-rudder-pedals-dark-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-rudder-pedals-dark-cycles.jpg) | [![CAD render of the printed mini console with guarded switches and a rotary knob](docs/gallery/hotas-mini-console-clear-key-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/main/docs/gallery/hotas-mini-console-clear-key-cycles.jpg) |
+| The V6 pedal mechanism in charcoal and graphite. Trial parts were printed in black PETG. | The v4 console was printed and mechanically assembled. The render shows the clear PETG key cap. |
 
 ### More printed projects
 
 | Electronics tray and cradle | Snap-in panel insert |
 | --- | --- |
 | [![CAD render of an electronics tray with standoffs and cable guides next to a small cradle](docs/gallery/electronics-tray-and-cradle-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/electronics-tray-and-cradle-cycles.jpg) | [![CAD render of a keyed panel insert with two double-D openings and four snap tabs](docs/gallery/keyed-panel-insert-cycles.jpg)](https://raw.githubusercontent.com/which-newton/ai-text-to-cad/49576e14377f3f92f3a013df420092a0c3576dae/docs/gallery/keyed-panel-insert-cycles.jpg) |
-| A custom electronics mount with integrated cable guides and a separate power-module cradle. The v3 print completed. Fit remains unchecked. | An insert that snaps into an existing panel and holds two keyed modules. The corrected revision was printed and installed. |
+| A custom electronics mount with integrated cable guides and a separate power-module cradle. The v3 print completed. Fit remains unchecked. | An insert that snaps into an existing panel and holds two keyed modules. The corrected ABS revision was printed and installed. The render uses neutral grey. |
 
 ## See a fit mistake caught in CAD
 
@@ -96,7 +103,7 @@ The corrected key clears the modelled opening at the seat. The checker
 reports 0.000 mm³ of overlap there and confirms the flange stops the insert
 if it is moved 0.25 mm farther. Both revisions are synthetic and unprinted.
 [Example requirements and verification](projects/keyed-panel-insert/) ·
-[Download STEP and STL from v0.1.0](https://github.com/which-newton/ai-text-to-cad/releases/tag/v0.1.0)
+[Download STEP and STL from the latest release](https://github.com/which-newton/ai-text-to-cad/releases/latest)
 
 A separate case study records the fit issue that surfaced when an actual
 panel insert was printed and installed.
